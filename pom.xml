@@ -11,7 +11,7 @@
 	</parent>
 	<groupId>com.easyfly</groupId>
 	<artifactId>easyfly</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>1.1</version>
 	<name>easyfly</name>
 	<description>Demo project for Spring Boot</description>
 
