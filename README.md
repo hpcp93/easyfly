@@ -1,4 +1,3 @@
-# Dillinger
 ## 1. Technology used
 	a. Spring Boot 3.3.7
 	b. Spring Data JPA
