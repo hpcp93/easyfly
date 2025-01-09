@@ -42,7 +42,7 @@ pipeline {
         }
         stage('trigger cd') {
             steps {
-                build job: 'easyfly-cd'
+                build job: 'easyfly-CD-pipeline'
             }
         }
 
