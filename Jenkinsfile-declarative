@@ -35,7 +35,7 @@ pipeline {
                 }      
              }
         }
-        stage('run application'){
+        stage('Run Application'){
              steps{
                  withMaven(maven: 'maven3.9.9') {
                  bat 'mvn spring-boot:run -Dspring-boot.run.profiles=dev'
