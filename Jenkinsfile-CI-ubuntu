@@ -29,13 +29,7 @@ pipeline {
                 }      
              }
         }
-    //   stage('public url'){
-    //          steps{
-    //              withMaven(maven: 'maven3.9.9') {
-    //              echo 'http://localhost:8081/'
-    //             }      
-    //          }
-    //     }
+
  stage('build image and push') {
             steps {
                 script{
@@ -46,23 +40,12 @@ pipeline {
                 }
             }
         }
-         stage('run docker image') {
+        stage('trigger cd') {
             steps {
-                script{
-                    withDockerRegistry(credentialsId: 'docker-cred', toolName: 'docker') {
-                    sh 'docker run -d -p 8081:8081 dadaramjadhav/easyfly:latest'
-                }
-                }
+                build job: 'easyfly-cd'
             }
         }
 
-        // stage('Run Application'){
-        //      steps{
-        //          withMaven(maven: 'maven3.9.9') {
-        //          sh 'mvn spring-boot:run -Dspring-boot.run.profiles=dev'
-        //         }      
-        //      }
-        // }
-
+        
     }
 }
