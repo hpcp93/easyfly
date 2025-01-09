@@ -3,7 +3,7 @@ node {
         // Checkout the code from the Git repository
         stage('Checkout Code') {
             echo 'Checking out the repository...'
-            git 'https://gitlab.com/dmjadhav795/easyfly'
+             git branch: 'main', url: 'https://gitlab.com/dmjadhav795/easyfly'
         }
  
         // Build the project using Maven
