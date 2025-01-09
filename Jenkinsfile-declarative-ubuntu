@@ -36,13 +36,24 @@ pipeline {
                 }      
              }
         }
-        stage('Run Application'){
-             steps{
-                 withMaven(maven: 'maven3.9.9') {
-                 sh 'mvn spring-boot:run -Dspring-boot.run.profiles=dev'
-                }      
-             }
+ stage('build image and push') {
+            steps {
+                script{
+                    withDockerRegistry(credentialsId: 'docker-cred', toolName: 'docker') {
+                    sh 'docker build -t dadaramjadhav/easyfly:latest -f Dockerfile-dev .'
+                    sh 'docker push dadaramjadhav/easyfly:latest'
+                }
+                }
+            }
         }
+
+        // stage('Run Application'){
+        //      steps{
+        //          withMaven(maven: 'maven3.9.9') {
+        //          sh 'mvn spring-boot:run -Dspring-boot.run.profiles=dev'
+        //         }      
+        //      }
+        // }
 
     }
 }
