@@ -31,7 +31,7 @@ pipeline {
       stage('public url'){
              steps{
                  withMaven(maven: 'maven3.9.9') {
-                 echo 'http://localhost:8080/'
+                 echo 'http://localhost:8081/'
                 }      
              }
         }
