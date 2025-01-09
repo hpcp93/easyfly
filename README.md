@@ -1,3 +1,4 @@
+
 ## 1. Technologies used
 - Spring Boot 3.3.7
 - Spring Data JPA
