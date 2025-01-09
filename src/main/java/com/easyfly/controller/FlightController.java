@@ -49,7 +49,7 @@ public class FlightController {
  			return new ResponseEntity<List<FlightModel>>(HttpStatus.NO_CONTENT);
  		}else {
  			log.info("fetching all flights: found "+ flightList.size() + " flights");
- 			return new ResponseEntity<List<FlightModel>>(flightList, HttpStatus.FOUND);
+ 			return new ResponseEntity<List<FlightModel>>(flightList, HttpStatus.OK);
  		}
 	}
 	@GetMapping(value = "/{flightId}", produces = MediaType.APPLICATION_JSON_VALUE)
