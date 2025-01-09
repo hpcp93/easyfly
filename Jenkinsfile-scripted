@@ -29,7 +29,7 @@ stage('Static Code Analysis') {
  
  
        stage('Publish_URL') {
-               echo 'Application running on: http://localhost:8080/'
+               echo 'Application running on: http://localhost:8081/'
             }
         stage("Run Application"){
                  withMaven(globalMavenSettingsConfig: '', jdk: 'JDK17', maven: 'maven3.9.9', mavenSettingsConfig: '', traceability: true) {
