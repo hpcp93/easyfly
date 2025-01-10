@@ -11,6 +11,7 @@ services:
 
   mysqldb:
     image: mysql:8.0
+    container_name: mysql
     networks:
       - easyfly_net
     ports:
