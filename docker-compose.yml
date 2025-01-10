@@ -14,7 +14,6 @@ services:
 
   mysqldb:
     image: mysql:8.0.33
-    name: mysq1
     ports:
       - 3306:3306
     environment:
