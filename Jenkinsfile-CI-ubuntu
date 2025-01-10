@@ -16,7 +16,7 @@ pipeline {
         stage('static code analsis'){
              steps{
                  withMaven(maven: 'maven3.9.9') {
-                 sh 'mvn clean verify sonar:sonar -Dsonar.projectKey=easyfly -Dsonar.projectName=easyfly -Dsonar.host.url=http://35.232.236.25:9000 -Dsonar.token=sqp_402bf07c754915fc4a0a58375c8e9b23d141c919'
+                 sh 'mvn clean verify sonar:sonar -Dsonar.projectKey=easyfly -Dsonar.projectName=easyfly -Dsonar.host.url=http://34.45.105.107:9000 -Dsonar.token='
                 }      
              }
         }        
@@ -31,8 +31,8 @@ pipeline {
             steps {
                 script{
                     withDockerRegistry(credentialsId: 'docker-cred', toolName: 'docker') {
-                    sh 'docker build -t dadaramjadhav/easyfly:latest -f Dockerfile-dev .'
-                    sh 'docker push dadaramjadhav/easyfly:latest'
+                    sh 'docker build -t dadaramjadhav/easyfly:dev -f Dockerfile-dev .'
+                    sh 'docker push dadaramjadhav/easyfly:dev'
                 }
                 }
             }
