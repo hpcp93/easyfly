@@ -1,8 +1,7 @@
 pipeline {
     agent any
-
     stages {
-         stage('run docker image') {
+        stage('run docker image') {
             steps {
                 script{
                     withDockerRegistry(credentialsId: 'docker-cred', toolName: 'docker') {
@@ -11,11 +10,10 @@ pipeline {
                 }
             }
         }
-              stage('publish url'){
-             steps{ 
-                 echo 'http://<public-ip>:8081/'   
-             }
+        stage('publish url'){
+            steps{ 
+                echo 'http://<public-ip>:8081/'   
+            }
         }
-
     }
 }

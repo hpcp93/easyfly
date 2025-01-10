@@ -1,6 +1,5 @@
 pipeline {
     agent any
-
     stages {
         stage('checkout source code') {
             steps {
@@ -20,17 +19,15 @@ pipeline {
                  sh 'mvn clean verify sonar:sonar -Dsonar.projectKey=easyfly -Dsonar.projectName=easyfly -Dsonar.host.url=http://34.58.147.166:9000 -Dsonar.token=sqp_06275f39add6f9457431917d4e3924b6280bc30c'
                 }      
              }
-        }
-        
-      stage('test'){
+        }        
+        stage('test'){
              steps{
                  withMaven(maven: 'maven3.9.9') {
                  sh 'mvn test'
                 }      
              }
         }
-
- stage('build image and push') {
+        stage('build image and push') {
             steps {
                 script{
                     withDockerRegistry(credentialsId: 'docker-cred', toolName: 'docker') {
@@ -44,8 +41,6 @@ pipeline {
             steps {
                 build job: 'easyfly-CD-pipeline'
             }
-        }
-
-        
+        }        
     }
 }

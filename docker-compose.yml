@@ -1,0 +1,36 @@
+version: '3.7'
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile-prod
+    ports:
+      - 8081:8081
+    depends_on:
+      mysqldb:
+        condition: service_healthy
+    networks:
+      - easyfly_net
+
+  mysqldb:
+    image: mysql:8.0.33
+    name: mysq1
+    ports:
+      - 3306:3306
+    environment:
+      - MYSQL_DATABASE=easyfly_db
+      - MYSQL_ROOT_PASSWORD=root
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - easyfly_net
+    healthcheck:
+      test: ["CMD", "mysqladmin" ,"ping", "-h", "localhost"]
+      retries: 10
+      interval: 3s
+      timeout: 30s
+volumes:
+  mysql-data:
+networks:
+  easyfly_net:
+    name: easyfly_net
