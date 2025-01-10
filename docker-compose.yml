@@ -1,7 +1,10 @@
 version: "3"
 services:
   application:
-    image: dadaramjadhav/easyfly:prod
+    build:
+      context: .
+      dockerfile: Dockerfile-prod
+    # image: dadaramjadhav/easyfly:prod
     container_name: easyfly_app
     ports:
       - "8081:8081"
@@ -22,5 +25,6 @@ services:
       - MYSQL_DATABASE=easyfly_db
     volumes:
       - /data/mysql
+
 networks:
   easyfly_net:
