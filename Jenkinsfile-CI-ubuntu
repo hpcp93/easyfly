@@ -16,7 +16,7 @@ pipeline {
         stage('static code analsis'){
              steps{
                  withMaven(maven: 'maven3.9.9') {
-                 sh 'mvn clean verify sonar:sonar -Dsonar.projectKey=easyfly -Dsonar.projectName=easyfly -Dsonar.host.url=http://34.45.105.107:9000 -Dsonar.token=sqp_158691404cc78c4bbe2194407d54c824f2bd68f0'
+                 sh 'mvn clean verify sonar:sonar -Dsonar.projectKey=easyfly -Dsonar.projectName=easyfly -Dsonar.host.url=http://${params.sonarqubeIp}:9000 -Dsonar.token=${params.sonarqubeToken}'
                 }      
              }
         }        
