@@ -1,7 +1,7 @@
 version: "3"
 services:
   application:
-    image: dadaramjadhav/easyfly:latest
+    image: dadaramjadhav/easyfly:prod
     ports:
       - "8081:8081"
     networks:
