@@ -18,8 +18,8 @@ public class WelcomeController {
 	@Value("${server.port}")
 	private int port;
 
-	@Value("${spring-boot.run.profiles}")
-	private String profile;
+ 
+
 	@GetMapping(value = "/", produces = MediaType.TEXT_HTML_VALUE)
 	public String welcome() {
 		log.info("home page called...");
@@ -36,6 +36,6 @@ public class WelcomeController {
 		} catch (UnknownHostException e) {
 			e.printStackTrace();
 		}
-		return "Welcome to easyfly. Application version:v1 running on Ip: " + ip + "  hostname: "+ hostName + "   port: "+ port + "  running in  "+ profile + "  profile";
+		return "Welcome to easyfly. Application version:v1 running on Ip: " + ip + "  hostname: "+ hostName + "   port: "+ port ;
 	}
 }
