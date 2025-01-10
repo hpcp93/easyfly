@@ -3,8 +3,7 @@ package com.easyfly.controller;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,9 +15,8 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class WelcomeController {
 	
-	@Autowired
-	private ServletWebServerApplicationContext server;
-	
+	@Value("${server.port}")
+	private int port;
 	@GetMapping(value = "/", produces = MediaType.TEXT_HTML_VALUE)
 	public String welcome() {
 		log.info("home page called...");
@@ -29,11 +27,9 @@ public class WelcomeController {
 	public String nodeDetails() {
 		String ip = null;
 		String hostName = null;
-		int port = 0;
 		try {
 			ip = InetAddress.getLocalHost().getHostAddress();
 			hostName = InetAddress.getLocalHost().getHostName();
-			port = server.getWebServer().getPort();
 		} catch (UnknownHostException e) {
 			e.printStackTrace();
 		}
