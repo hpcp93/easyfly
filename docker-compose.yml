@@ -1,10 +1,10 @@
 version: "3"
 services:
   application:
+    image: dadaramjadhav/easyfly:prod
     build:
       context: .
-      dockerfile: Dockerfile-prod
-    # image: dadaramjadhav/easyfly:prod
+      dockerfile: Dockerfile-prod    
     container_name: easyfly_app
     ports:
       - "8081:8081"
