@@ -34,3 +34,4 @@ volumes:
 networks:
   easyfly_net:
     name: easyfly_net
+    
