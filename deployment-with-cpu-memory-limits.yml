@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: easyfly
-          image: dadaramjadhav/easyfly:prod
+          image: dadaramjadhav/easyfly:dev
           ports:
             - containerPort: 8081
           resources:
