@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: Pod
 metadata:
- name: nginx-pod-using-yaml file
+ name: nginx-pod-using-yaml-file
  labels:
    app: nginx
 spec:
