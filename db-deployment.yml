@@ -34,7 +34,7 @@ spec:
         tier: database
     spec:
       containers:
-        - image: mysql:8.0
+        - image: mysql
           args:
             - "--ignore-db-dir=lost+found"
           name: mysql
