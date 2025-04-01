@@ -10,21 +10,21 @@ pipeline {
         stage('build'){
              steps{
                  withMaven(maven: 'maven3.9.9') {
-                 bat 'mvn clean package'
+                 sh 'mvn clean package
                 }      
              }
         }
         stage('static code analsis'){
              steps{
                  withMaven(maven: 'maven3.9.9') {
-                 bat 'mvn sonar:sonar  -Dsonar.host.url=http://localhost:9000/ -Dsonar.login=sqa_32381957f77f4d968f56b14635e07c4d7befb174'
+                 sh 'mvn sonar:sonar  -Dsonar.host.url=http://localhost:9000/ -Dsonar.login=sqa_32381957f77f4d968f56b14635e07c4d7befb174'
                 }      
              }
         }
       stage('test'){
              steps{
                  withMaven(maven: 'maven3.9.9') {
-                 bat 'mvn test'
+                 sh 'mvn test'
                 }      
              }
         }
@@ -38,7 +38,7 @@ pipeline {
         stage('Run Application'){
              steps{
                  withMaven(maven: 'maven3.9.9') {
-                 bat 'mvn spring-boot:run -Dspring-boot.run.profiles=dev'
+                 sh 'mvn spring-boot:run -Dspring-boot.run.profiles=dev'
                 }      
              }
         }
