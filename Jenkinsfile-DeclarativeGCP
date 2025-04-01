@@ -10,7 +10,7 @@ pipeline {
         stage('build'){
              steps{
                  withMaven(maven: 'maven3.9.9') {
-                 sh 'mvn clean package
+                 sh 'mvn clean package'
                 }      
              }
         }
