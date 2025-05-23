@@ -31,7 +31,7 @@ public class FlightControllerIntegrationTest {
     public void addFlightDetailsStatus204() throws Exception {
     	FlightModel flightModel = new FlightModel("JA-506", "Pune", "Nagpur", "Running", 2.00, 2500);
         mvc
-        .perform(post("/api-v2/flights/")
+        .perform(post("/api-v1/flights/")
         .contentType(MediaType.APPLICATION_JSON)
         .content(JsonUtil.toJson(flightModel)))
         .andExpect(status().isCreated());
