@@ -10,19 +10,19 @@ node {
         stage('Build') {
             echo 'Building the project using Maven...'
            withMaven(globalMavenSettingsConfig: '', jdk: 'JDK17', maven: 'maven3.9.9', mavenSettingsConfig: '', traceability: true) {
-    		bat 'mvn clean package'
+    		sh 'mvn clean package'
 }
 }
 stage('Static Code Analysis') {
                 withMaven(globalMavenSettingsConfig: '', jdk: 'JDK17', maven: 'maven3.9.9', mavenSettingsConfig: '', traceability: true) {
-   		 bat 'mvn sonar:sonar  -Dsonar.host.url=http://localhost:9000/ -Dsonar.login=ff9fe11e7bbbf6ac68d0af92e0c0f9a53082a806'
+   		 sh 'mvn sonar:sonar  -Dsonar.host.url=http://localhost:9000/ -Dsonar.login=sqa_1bb12ebb7efabd42392dfa32de79f084dcee278c'
 }
         }
  
  
         stage('Unit Testing') {
                 withMaven(globalMavenSettingsConfig: '', jdk: 'JDK17', maven: 'maven3.9.9', mavenSettingsConfig: '', traceability: true){ 
-   		 bat 'mvn test'
+   		 sh 'mvn test'
 }
  
         }
@@ -33,7 +33,7 @@ stage('Static Code Analysis') {
             }
         stage("Run Application"){
                  withMaven(globalMavenSettingsConfig: '', jdk: 'JDK17', maven: 'maven3.9.9', mavenSettingsConfig: '', traceability: true) {
-                bat 'mvn clean install spring-boot:run'
+                sh 'mvn clean install spring-boot:run'
           }      
         }
  
