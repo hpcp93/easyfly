@@ -23,7 +23,7 @@ import io.swagger.v3.oas.annotations.info.Info;
 import lombok.extern.slf4j.Slf4j;
 
 @RestController
-@RequestMapping(value = "/api-v2/flights")
+@RequestMapping(value = "/api-v1/flights")
 @Slf4j
 public class FlightController {
 	@Autowired
