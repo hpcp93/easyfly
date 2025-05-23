@@ -40,7 +40,7 @@ public class FlightControllerIntegrationTest {
     @Test
     public void getAllFlightsStatus200()
       throws Exception { 
-        mvc.perform(get("/api-v2/flights/")
+        mvc.perform(get("/api-v1/flights/")
           .contentType(MediaType.APPLICATION_JSON))
           .andExpect(status().isOk());            
     }
