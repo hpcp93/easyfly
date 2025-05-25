@@ -9,7 +9,7 @@ import com.easyfly.dao.FlightDaoWrapper;
 import com.easyfly.model.FlightModel;
 
 @Component
-@Profile(value = {"default", "qa", "dev"})
+@Profile(value = {"default", "qa", "dev", "prod"})
 public class LoadFlightData implements CommandLineRunner{
 	
 	@Autowired
