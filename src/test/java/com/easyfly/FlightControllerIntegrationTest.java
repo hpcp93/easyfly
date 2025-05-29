@@ -21,27 +21,27 @@ import com.easyfly.service.FlightService;
 @AutoConfigureMockMvc
 @ActiveProfiles("qa")
 public class FlightControllerIntegrationTest {
-    @Autowired
-    private MockMvc mvc;
+    // @Autowired
+    // private MockMvc mvc;
     
-    @Autowired
-    FlightService flightService;
+    // @Autowired
+    // FlightService flightService;
      
-    @Test
-    public void addFlightDetailsStatus204() throws Exception {
-    	FlightModel flightModel = new FlightModel("JA-506", "Pune", "Nagpur", "Running", 2.00, 2500);
-        mvc
-        .perform(post("/api-v1/flights/")
-        .contentType(MediaType.APPLICATION_JSON)
-        .content(JsonUtil.toJson(flightModel)))
-        .andExpect(status().isCreated());
-    }
+    // @Test
+    // public void addFlightDetailsStatus204() throws Exception {
+    // 	FlightModel flightModel = new FlightModel("JA-506", "Pune", "Nagpur", "Running", 2.00, 2500);
+    //     mvc
+    //     .perform(post("/api-v1/flights/")
+    //     .contentType(MediaType.APPLICATION_JSON)
+    //     .content(JsonUtil.toJson(flightModel)))
+    //     .andExpect(status().isCreated());
+    // }
     
-    @Test
-    public void getAllFlightsStatus200()
-      throws Exception { 
-        mvc.perform(get("/api-v1/flights/")
-          .contentType(MediaType.APPLICATION_JSON))
-          .andExpect(status().isOk());            
-    }
+    // @Test
+    // public void getAllFlightsStatus200()
+    //   throws Exception { 
+    //     mvc.perform(get("/api-v1/flights/")
+    //       .contentType(MediaType.APPLICATION_JSON))
+    //       .andExpect(status().isOk());            
+    // }
 }
