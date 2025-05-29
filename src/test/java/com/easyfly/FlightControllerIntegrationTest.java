@@ -19,7 +19,7 @@ import com.easyfly.service.FlightService;
   webEnvironment = SpringBootTest.WebEnvironment.MOCK,
   classes = EasyflyApplication.class)
 @AutoConfigureMockMvc
-@ActiveProfiles("prod")
+@ActiveProfiles("qa")
 public class FlightControllerIntegrationTest {
     @Autowired
     private MockMvc mvc;
