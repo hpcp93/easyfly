@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('checkout source code') {
             steps {
-                git branch: 'main', url: 'https://gitlab.com/dmjadhav795/easyfly'
+                git branch: 'main', url: 'https://gitlab.com/deepakgcp25/easyfly'
             }
         }
         stage('build'){
@@ -17,7 +17,7 @@ pipeline {
         stage('static code analsis'){
              steps{
                  withMaven(maven: 'maven3.9.9') {
-                 sh 'mvn sonar:sonar  -Dsonar.host.url=http://localhost:9000/ -Dsonar.login=sqa_307b5869b7b31e6ed5dbb2753a2dc0b460b4b85d'
+                 sh 'mvn sonar:sonar  -Dsonar.host.url=http://localhost:9000/ -Dsonar.login=sqa_f9a05e444a32ab6128a273c9be49a2ea50dc712b'
                 }      
              }
         }
