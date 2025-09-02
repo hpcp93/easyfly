@@ -3,7 +3,7 @@ node {
         // Checkout the code from the Git repository
         stage('Checkout Code') {
             echo 'Checking out the repository...'
-             git branch: 'main', url: 'https://gitlab.com/dmjadhav795/easyfly'
+             git branch: 'main', url: 'https://gitlab.com/deepakgcp/easyfly'
         }
  
         // Build the project using Maven
@@ -15,7 +15,7 @@ node {
 }
 stage('Static Code Analysis') {
                 withMaven(globalMavenSettingsConfig: '', jdk: 'JDK17', maven: 'maven3.9.9', mavenSettingsConfig: '', traceability: true) {
-   		 sh 'mvn sonar:sonar  -Dsonar.host.url=http://localhost:9000/ -Dsonar.login=sqa_c0ab4d51db85086b91441f752a9c968da2669e8a'
+   		 sh 'mvn sonar:sonar  -Dsonar.host.url=http://localhost:9000/ -Dsonar.login=sqa_f9a05e444a32ab6128a273c9be49a2ea50dc712b'
 }
         }
  
