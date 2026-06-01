@@ -15,7 +15,7 @@ node {
 }
 stage('Static Code Analysis') {
                 withMaven(globalMavenSettingsConfig: '', jdk: 'JDK17', maven: 'maven3.9.9', mavenSettingsConfig: '', traceability: true) {
-   		 sh 'mvn sonar:sonar  -Dsonar.host.url=http://localhost:9000/ -Dsonar.login=sqa_24267f51181a4cf47f28095438e5ffd57d6931ec'
+   		 sh 'mvn sonar:sonar  -Dsonar.host.url=http://localhost:9000/ -Dsonar.login=sqa_7438e2597098eaeda8f001f54a00179b5a54c994'
 }
         }
  
