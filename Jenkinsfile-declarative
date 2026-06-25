@@ -17,7 +17,7 @@ pipeline {
         stage('static code analsis'){
              steps{
                  withMaven(maven: 'maven3.9.9') {
-                 sh 'mvn sonar:sonar  -Dsonar.host.url=http://localhost:9000/ -Dsonar.login=squ_cdbd89557a90720e04fb45a8452abebe9cda8179'
+                 sh 'mvn sonar:sonar  -Dsonar.host.url=http://localhost:9000/ -Dsonar.login=squ_d3922850a9ab66a403016f7dcd5ecfe8d8ab2133'
                 }      
              }
         }
